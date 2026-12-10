@@ -24,6 +24,7 @@ from rclpy.logging import get_logger
 
 
 class PoseGroupstate:
+
     def __init__(self):
         # MoveItPyのインスタンスを生成し、planning componentを取得
         self.crane_x7 = MoveItPy(node_name='pose_groupstate')
