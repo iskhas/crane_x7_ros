@@ -135,7 +135,7 @@ class PickAndPlace:
 
     def clear_constraints(self):
         # 設定された関節可動制限をクリアする
-        self.arm.set_path_constraints(Constraints())
+        self.arm.clear_path_constraints()
 
 
 def main(args=None):
