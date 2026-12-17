@@ -44,9 +44,9 @@
 #include "pcl_ros/transforms.hpp"
 #include "tf2/LinearMath/Quaternion.hpp"
 #include "tf2/LinearMath/Matrix3x3.hpp"
-#include "tf2_ros/transform_broadcaster.h"
-#include "tf2_ros/transform_listener.h"
-#include "tf2_ros/buffer.h"
+#include "tf2_ros/transform_broadcaster.hpp"
+#include "tf2_ros/transform_listener.hpp"
+#include "tf2_ros/buffer.hpp"
 
 class PointCloudSubscriber : public rclcpp::Node
 {
@@ -126,7 +126,9 @@ private:
     // クラスタリングした点群を配信する
     sensor_msgs::msg::PointCloud2 sensor_msg;
     cloud_output->header = cloud->header;
-    pcl::toROSMsg(*cloud_output, sensor_msg);
+    pcl::PCLPointCloud2 pcl_msg;
+    pcl::toPCLPointCloud2(*cloud_output, pcl_msg);
+    pcl_conversions::moveFromPCL(pcl_msg, sensor_msg);
     publisher_->publish(sensor_msg);
   }
 

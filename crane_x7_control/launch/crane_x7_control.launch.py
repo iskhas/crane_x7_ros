@@ -129,7 +129,7 @@ def generate_launch_description():
         package='controller_manager',
         executable='ros2_control_node',
         output='screen',
-        parameters=[{'robot_description': loaded_description}, crane_x7_controllers],
+        parameters=[crane_x7_controllers],
     )
 
     spawn_joint_state_controller = Node(

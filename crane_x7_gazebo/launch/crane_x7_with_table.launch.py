@@ -25,6 +25,10 @@ from launch_ros.actions import SetParameter
 
 
 def generate_launch_description():
+    crane_x7_controllers = os.path.join(
+        get_package_share_directory('crane_x7_control'), 'config', 'crane_x7_controllers.yaml'
+    )
+
     # PATHを追加で通さないとSTLファイルが読み込まれない
     env = {
         'GZ_SIM_SYSTEM_PLUGIN_PATH': os.environ['LD_LIBRARY_PATH'],
@@ -91,21 +95,21 @@ def generate_launch_description():
         package='controller_manager',
         executable='spawner',
         output='screen',
-        arguments=['joint_state_controller'],
+        arguments=['joint_state_controller', '--param-file', crane_x7_controllers],
     )
 
     spawn_arm_controller = Node(
         package='controller_manager',
         executable='spawner',
         output='screen',
-        arguments=['crane_x7_arm_controller'],
+        arguments=['crane_x7_arm_controller', '--param-file', crane_x7_controllers],
     )
 
     spawn_gripper_controller = Node(
         package='controller_manager',
         executable='spawner',
         output='screen',
-        arguments=['crane_x7_gripper_controller'],
+        arguments=['crane_x7_gripper_controller', '--param-file', crane_x7_controllers],
     )
 
     bridge = Node(
